@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Rathod — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6FBF7;
+    --bg-deep: #EAF7EE;
+    --green-pale: #DFF3E5;
+    --green-soft: #BFE6CC;
+    --green-mid: #8FCBA7;
+    --green-deep: #5FA37E;
+    --green-ink: #3C7C5C;
+    --text-dark: #2B3B32;
+    --text-muted: #6B8276;
+    --card: #FFFFFF;
+    --shadow: 0 14px 34px rgba(95,163,126,0.16);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.brand{
+    font-family:'Fredoka', sans-serif;
+  }
+
+  a{ text-decoration:none; color:inherit; }
+
+  /* ---------- background sprouts ---------- */
+  .sprout-field{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .sprout-field svg{
+    position:absolute;
+    opacity:0.35;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 6%;
+    background:rgba(246,251,247,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--green-pale);
+  }
+  .brand{
+    font-size:1.25rem;
+    font-weight:600;
+    color:var(--green-ink);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--text-muted);
+  }
+  .nav-links a:hover{ color:var(--green-deep); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:88vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:40px;
+    padding:60px 6% 40px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .hero-text{ flex:1; min-width:300px; }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--green-pale);
+    color:var(--green-ink);
+    font-weight:600;
+    font-size:0.85rem;
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    font-weight:700;
+    line-height:1.08;
+    color:var(--text-dark);
+  }
+  .hero h1 span{ color:var(--green-deep); }
+  .hero-sub{
+    margin-top:16px;
+    font-size:1.15rem;
+    color:var(--text-muted);
+    max-width:480px;
+    font-weight:500;
+  }
+  .hero-cta{
+    margin-top:30px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    padding:13px 26px;
+    border-radius:999px;
+    font-size:0.95rem;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-fill{
+    background:var(--green-deep);
+    color:#fff;
+    box-shadow:0 10px 24px rgba(95,163,126,0.35);
+  }
+  .btn-fill:hover{ transform:translateY(-3px); box-shadow:0 14px 28px rgba(95,163,126,0.45); }
+  .btn-outline{
+    background:#fff;
+    color:var(--green-ink);
+    border:2px solid var(--green-soft);
+  }
+  .btn-outline:hover{ transform:translateY(-3px); border-color:var(--green-deep); }
+
+  /* growing sprout illustration */
+  .sprout-wrap{
+    flex:0 0 320px;
+    display:flex;
+    justify-content:center;
+  }
+  .sprout-pot{
+    width:100%;
+    max-width:320px;
+  }
+  @keyframes sway{
+    0%,100%{ transform:rotate(-2deg); }
+    50%{ transform:rotate(2deg); }
+  }
+  .leaf-sway{
+    transform-origin:bottom center;
+    animation:sway 4s ease-in-out infinite;
+  }
+
+  /* ---------- section shell ---------- */
+  section{
+    max-width:1100px;
+    margin:0 auto;
+    padding:70px 6%;
+  }
+  .section-head{
+    text-align:center;
+    margin-bottom:48px;
+  }
+  .section-tag{
+    color:var(--green-deep);
+    font-weight:700;
+    letter-spacing:0.06em;
+    font-size:0.82rem;
+    text-transform:uppercase;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 4vw, 2.4rem);
+    margin-top:8px;
+    font-weight:600;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.show{ opacity:1; transform:translateY(0); }
+
+  /* ---------- about ---------- */
+  .about-card{
+    background:var(--card);
+    border-radius:28px;
+    padding:42px;
+    box-shadow:var(--shadow);
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .about-card p{
+    color:var(--text-muted);
+    font-size:1.05rem;
+    line-height:1.75;
+    flex:2;
+    min-width:260px;
+  }
+  .about-stats{
+    flex:1;
+    min-width:200px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .stat{
+    background:var(--green-pale);
+    border-radius:18px;
+    padding:16px 20px;
+  }
+  .stat .label{ font-size:0.78rem; color:var(--green-ink); font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .stat .value{ font-size:1.05rem; font-weight:600; margin-top:4px; color:var(--text-dark); }
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:22px;
+  }
+  .skill-card{
+    background:var(--card);
+    border-radius:22px;
+    padding:28px 24px;
+    box-shadow:var(--shadow);
+    transition:transform 0.25s ease;
+  }
+  .skill-card:hover{ transform:translateY(-6px); }
+  .skill-card .icon{
+    width:46px; height:46px;
+    border-radius:14px;
+    background:var(--green-pale);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:16px;
+    font-size:1.4rem;
+  }
+  .skill-card h3{ font-size:1.05rem; font-weight:600; margin-bottom:6px; }
+  .skill-card p{ color:var(--text-muted); font-size:0.9rem; line-height:1.5; }
+
+  /* soft skills pills */
+  .pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+    margin-top:10px;
+  }
+  .pill{
+    background:var(--green-pale);
+    color:var(--green-ink);
+    font-weight:600;
+    font-size:0.92rem;
+    padding:10px 20px;
+    border-radius:999px;
+    border:1px solid var(--green-soft);
+  }
+
+  /* ---------- projects ---------- */
+  .project-card{
+    background:var(--card);
+    border-radius:26px;
+    padding:36px;
+    box-shadow:var(--shadow);
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .project-card::before{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:140px; height:140px;
+    background:var(--green-pale);
+    border-radius:50%;
+    z-index:0;
+  }
+  .project-info{ flex:2; min-width:260px; z-index:1; }
+  .project-tagline{
+    color:var(--green-ink);
+    font-weight:700;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .project-info h3{ font-size:1.5rem; margin:8px 0 12px; font-weight:600; }
+  .project-info p{ color:var(--text-muted); line-height:1.7; margin-bottom:18px; }
+  .tag-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .tag{
+    background:var(--bg-deep);
+    color:var(--green-ink);
+    font-size:0.78rem;
+    font-weight:700;
+    padding:5px 14px;
+    border-radius:999px;
+  }
+  .project-link{
+    flex:0 0 auto;
+    z-index:1;
+  }
+
+  /* ---------- hobbies ---------- */
+  .hobby-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:20px;
+  }
+  .hobby-card{
+    background:var(--card);
+    border-radius:22px;
+    padding:30px 18px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    transition:transform 0.25s ease;
+  }
+  .hobby-card:hover{ transform:translateY(-6px) rotate(-1deg); }
+  .hobby-card .emoji{ font-size:2.1rem; margin-bottom:10px; display:block; }
+  .hobby-card span{ font-weight:600; font-size:0.95rem; }
+
+  /* ---------- contact ---------- */
+  .contact-card{
+    background:linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    border-radius:30px;
+    padding:50px;
+    text-align:center;
+    color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .contact-card h2{ font-size:clamp(1.6rem,4vw,2.2rem); font-weight:600; margin-bottom:14px; }
+  .contact-card p{ opacity:0.92; margin-bottom:28px; font-size:1.02rem; }
+  .contact-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-light{
+    background:#fff;
+    color:var(--green-ink);
+  }
+  .btn-light:hover{ transform:translateY(-3px); }
+  .btn-ghost{
+    border:2px solid rgba(255,255,255,0.6);
+    color:#fff;
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.15); transform:translateY(-3px); }
+
+  footer{
+    text-align:center;
+    padding:30px 6% 50px;
+    color:var(--text-muted);
+    font-size:0.85rem;
+  }
+
+  @media (max-width:640px){
+    nav{ padding:14px 5%; }
+    .nav-links{ display:none; }
+    .hero{ padding-top:40px; text-align:center; justify-content:center; }
+    .hero-cta{ justify-content:center; }
+    .about-card{ flex-direction:column; padding:30px; }
+    .project-card{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sprout-field" id="sproutField"></div>
+
+<nav>
+  <div class="brand">🌱 Sanjana Rathod</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">🌿 Currently growing — 2nd Semester</div>
+    <h1>Hi, I'm Sanjana —<br><span>budding developer</span> in the making.</h1>
+    <p class="hero-sub">B.Tech CSE student at REVA University, Bengaluru. I'm in the early, exciting part of my coding journey — learning fast, building small things, and planting the seeds for bigger ones.</p>
+    <div class="hero-cta">
+      <a class="btn btn-fill" href="#projects">See my projects</a>
+      <a class="btn btn-outline" href="mailto:sanjanarathod01102007@gamil.com">Say hello 👋</a>
+    </div>
+  </div>
+  <div class="sprout-wrap">
+    <svg class="sprout-pot" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- pot -->
+      <path d="M90 250 L210 250 L195 320 Q150 332 105 320 Z" fill="#BFE6CC"/>
+      <rect x="80" y="232" width="140" height="22" rx="10" fill="#8FCBA7"/>
+      <!-- stem + leaves group sways -->
+      <g class="leaf-sway">
+        <path d="M150 235 C150 200 150 160 150 120" stroke="#5FA37E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M150 200 C120 190 95 165 100 130 C140 135 152 165 150 200 Z" fill="#8FCBA7"/>
+        <path d="M150 170 C180 160 205 135 200 100 C160 105 148 135 150 170 Z" fill="#BFE6CC"/>
+        <path d="M150 140 C130 125 122 95 138 70 C162 85 162 115 150 140 Z" fill="#5FA37E"/>
+        <circle cx="150" cy="60" r="14" fill="#5FA37E"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="section-head">
+    <div class="section-tag">About Me</div>
+    <h2>Where I'm starting from</h2>
+  </div>
+  <div class="about-card">
+    <p>I'm a first-year (2nd semester) B.Tech Computer Science student at REVA University, Bengaluru. I'm still new to the field, but genuinely curious — I enjoy understanding how things work under the hood, whether that's a line of Python or a webpage layout. Outside of coursework, I like to build small projects to practice what I learn, and I balance my screen time with dancing, music, and writing. I'm looking forward to growing my skills steadily, one semester at a time.</p>
+    <div class="about-stats">
+      <div class="stat"><div class="label">Degree</div><div class="value">B.Tech, CSE</div></div>
+      <div class="stat"><div class="label">University</div><div class="value">REVA University, Bengaluru</div></div>
+      <div class="stat"><div class="label">Currently in</div><div class="value">2nd Semester</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="section-head">
+    <div class="section-tag">Skills</div>
+    <h2>What I'm learning to build with</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="icon">🐍</div>
+      <h3>Python</h3>
+      <p>Comfortable with the fundamentals — logic building, loops, functions, and small scripts.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">💻</div>
+      <h3>C Programming</h3>
+      <p>Core concepts of C from my coursework — variables, control flow, and basic data structures.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🌐</div>
+      <h3>Web Development</h3>
+      <p>Learning to build and structure simple websites from the ground up.</p>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🎨</div>
+      <h3>Frontend Basics</h3>
+      <p>HTML and CSS fundamentals — laying out pages and styling them to look the way I imagine.</p>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:60px;">
+    <div class="section-tag">Soft Skills</div>
+    <h2>How I work</h2>
+  </div>
+  <div class="pill-row">
+    <span class="pill">Communication</span>
+    <span class="pill">Teamwork</span>
+    <span class="pill">Time Management</span>
+    <span class="pill">Adaptability</span>
+    <span class="pill">Creativity</span>
+    <span class="pill">Problem Solving</span>
+    <span class="pill">Discipline</span>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="section-head">
+    <div class="section-tag">Projects</div>
+    <h2>Something I've built</h2>
+  </div>
+  <div class="project-card">
+    <div class="project-info">
+      <div class="project-tagline">Mini Project</div>
+      <h3>Graphics Editor</h3>
+      <p>A small graphics editor project built to practice and apply core programming concepts hands-on.</p>
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">Mini Project</span>
+      </div>
+    </div>
+    <div class="project-link">
+      <a class="btn btn-fill" href="https://github.com/sanjanarathod01102007-prog/graphics_editor" target="_blank" rel="noopener">View Repo ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies" class="reveal">
+  <div class="section-head">
+    <div class="section-tag">Beyond Code</div>
+    <h2>What I enjoy doing</h2>
+  </div>
+  <div class="hobby-grid">
+    <div class="hobby-card"><span class="emoji">💃</span><span>Dancing</span></div>
+    <div class="hobby-card"><span class="emoji">🎧</span><span>Listening to Music</span></div>
+    <div class="hobby-card"><span class="emoji">🏃‍♀️</span><span>Daily Exercise</span></div>
+    <div class="hobby-card"><span class="emoji">🎤</span><span>Singing</span></div>
+    <div class="hobby-card"><span class="emoji">✍️</span><span>Writing Thoughts</span></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact-card">
+    <h2>Let's connect 🌱</h2>
+    <p>I'm always happy to talk about projects, learning, or just say hi.</p>
+    <div class="contact-actions">
+      <a class="btn btn-light" href="mailto:sanjanarathod01102007@gamil.com">✉️ sanjanarathod01102007@gamil.com</a>
+      <a class="btn btn-ghost" href="https://github.com/sanjanarathod01102007-prog/graphics_editor" target="_blank" rel="noopener">View GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed & built with 🌿 by Sanjana Rathod
+</footer>
+
+<script>
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); }
+    });
+  }, { threshold:0.15 });
+  reveals.forEach(r=>obs.observe(r));
+
+  // ambient background sprouts
+  const field = document.getElementById('sproutField');
+  const leafSVG = (x,y,scale,rot)=>`
+    <svg style="left:${x}px; top:${y}px; transform:scale(${scale}) rotate(${rot}deg)" width="60" height="60" viewBox="0 0 60 60">
+      <path d="M30 55 C10 45 8 25 22 10 C40 22 38 42 30 55 Z" fill="#8FCBA7"/>
+    </svg>`;
+  let html = '';
+  for(let i=0;i<14;i++){
+    const x = Math.random()*window.innerWidth;
+    const y = Math.random()*document.body.scrollHeight;
+    const scale = 0.5 + Math.random()*1.1;
+    const rot = Math.random()*60-30;
+    html += leafSVG(x,y,scale,rot);
+  }
+  field.innerHTML = html;
+</script>
+
+</body>
+</html>
